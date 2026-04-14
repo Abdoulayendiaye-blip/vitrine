@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails | GS Excellence – École Privée à Dakar</title>
+    <meta name="description" content="Détails sur les programmes et services de GS Excellence, école privée à Dakar.">
+    <meta name="robots" content="noindex, follow">
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .detail-wrapper { 
+            padding: 130px 5% 80px; 
+            min-height: 80vh; 
+            display: flex; 
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .detail-box { 
+            background: white; 
+            padding: 50px 45px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 40px rgba(0, 86, 179, 0.12); 
+            max-width: 800px; 
+            width: 100%; 
+            text-align: center;
+            border-top: 6px solid var(--maroon-light);
+        }
+        .detail-box .detail-icon { 
+            font-size: 4.5rem;
+            background: linear-gradient(135deg, var(--secondary), var(--maroon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            display: block;
+        }
+        .detail-box h1 { 
+            color: var(--primary); 
+            margin-bottom: 20px; 
+            font-size: 2.2rem;
+            font-weight: 900;
+        }
+        .detail-box p { 
+            font-size: 1.1rem; 
+            line-height: 1.9; 
+            color: var(--text-muted); 
+            text-align: left;
+            margin-bottom: 30px; 
+        }
+        .btn-back { 
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 30px; 
+            background: linear-gradient(135deg, var(--primary), var(--maroon-light));
+            color: white; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: 800;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.3);
+        }
+        .btn-back:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(139, 69, 19, 0.45);
+        }
+        .detail-cta {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid var(--light-accent);
+        }
+        .detail-cta p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        /* Contenu statique de secours (affiché si JS désactivé) */
+        .noscript-content {
+            display: none;
+            padding: 20px;
+            background: #fef9c3;
+            border: 1px solid #fde047;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #713f12;
+        }
+        @media (max-width: 600px) {
+            .detail-box { padding: 30px 20px; }
+            .detail-box h1 { font-size: 1.7rem; }
+            .detail-box p { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#detail-main" class="skip-link">Aller au contenu</a>
+
+    <header role="banner">
+        <nav class="navbar" role="navigation" aria-label="Navigation">
+            <a href="index.html" class="logo" style="-webkit-text-fill-color: unset; color: var(--secondary); text-decoration: none;" aria-label="GS Excellence - Retour à l'accueil">GS <span style="color: var(--maroon-light);">Excellence</span></a>
+            <a href="index.html" class="btn-contact-nav" aria-label="Retour à la page d'accueil">
+                <i class="fas fa-arrow-left" aria-hidden="true" style="margin-right:6px"></i> Accueil
+            </a>
+        </nav>
+    </header>
+
+    <main id="detail-main">
+        <div class="detail-wrapper">
+            <div class="detail-box">
+
+                <!-- Contenu de secours si JavaScript est désactivé -->
+                <noscript>
+                    <div style="padding:20px; background:#fef9c3; border:1px solid #fde047; border-radius:10px; margin-bottom:20px; font-size:0.9rem; color:#713f12; text-align:left;">
+                        <strong>JavaScript désactivé :</strong> Pour accéder aux détails complets, veuillez activer JavaScript dans votre navigateur, ou <a href="index.html">retourner à l'accueil</a> pour en savoir plus.
+                    </div>
+                </noscript>
+
+                <!-- Contenu dynamique -->
+                <i id="dynamic-icon" class="fas fa-spinner fa-spin detail-icon" aria-hidden="true"></i>
+                <h1 id="dynamic-title">Chargement...</h1>
+                <p id="dynamic-description"></p>
+
+                <div class="detail-cta">
+                    <p>Vous souhaitez en savoir plus ou inscrire votre enfant ?</p>
+                    <a href="index.html#inscription" class="btn-back">
+                        <i class="fas fa-file-alt" aria-hidden="true"></i> S'inscrire maintenant
+                    </a>
+                </div>
+
+                <br>
+                <a href="index.html" class="btn-back" style="background: linear-gradient(135deg, var(--secondary), var(--maroon)); margin-top: 10px;">
+                    <i class="fas fa-arrow-left" aria-hidden="true"></i> Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Base de données des contenus
+        const contentData = {
+            'excellence': {
+                title: "Excellence Académique",
+                icon: "fa-graduation-cap",
+                text: "Notre établissement s'engage sur des résultats concrets. Avec des classes à effectifs réduits (maximum 30 élèves), nous assurons un suivi personnalisé pour chaque élève, garantissant une préparation optimale aux examens nationaux du Sénégal (CFEE, BFEM, BAC). Nos enseignants qualifiés utilisent des méthodes pédagogiques modernes et adaptées."
+            },
+            'discipline': {
+                title: "Discipline & Valeurs",
+                icon: "fa-user-shield",
+                text: "La discipline est le socle de la réussite à GS Excellence. Nous inculquons à nos élèves le respect des règles, la ponctualité et le sens des responsabilités, pour en faire les leaders intègres de demain. Un cadre bienveillant mais structuré permet à chaque enfant de s'épanouir pleinement."
+            },
+            'innovation': {
+                title: "Innovation Digitale",
+                icon: "fa-laptop-code",
+                text: "L'informatique n'est plus une option mais une nécessité. Nos élèves bénéficient de cours pratiques pour maîtriser les outils numériques et s'initier aux bases du codage dès le cycle élémentaire. Nous préparons les enfants à un monde connecté tout en développant leur esprit critique."
+            },
+            'elementaire': {
+                title: "Cycle Élémentaire",
+                icon: "fa-book-reader",
+                text: "Le cycle élémentaire (du CI au CM2) pose les bases fondamentales de l'apprentissage. Nous mettons l'accent sur la lecture, l'écriture, le calcul et l'éveil scientifique, tout en préparant sereinement les élèves au concours d'entrée en 6ème et au CFEE. Les activités parascolaires complètent l'enseignement académique."
+            },
+            'college': {
+                title: "Cycle Collège",
+                icon: "fa-users",
+                text: "De la 6ème à la 3ème, nous offrons un encadrement renforcé. L'objectif est de consolider les acquis scientifiques et littéraires pour garantir un excellent taux de réussite au BFEM. Des cours de soutien sont disponibles en mathématiques, français, physique-chimie et SVT."
+            },
+            'lycee': {
+                title: "Cycle Lycée",
+                icon: "fa-user-graduate",
+                text: "Le lycée prépare aux séries L (Littéraire) et S (Scientifique). Nos professeurs chevronnés accompagnent les élèves vers l'obtention du Baccalauréat avec mention, ouvrant ainsi les portes des meilleures universités du Sénégal et de l'Afrique. Des sessions de révision intensives sont organisées avant chaque examen."
+            },
+            'stats': {
+                title: "Nos Résultats aux Examens",
+                icon: "fa-chart-line",
+                text: "La réussite de nos élèves est notre priorité absolue. Pour la session 2025, GS Excellence est fier d'afficher un taux de réussite de 100% au CFEE, 98% au BFEM et 95% au Baccalauréat. Ces performances exceptionnelles témoignent de la qualité de notre corps professoral et de la rigueur de notre encadrement pédagogique."
+            }
+        };
+
+        // Récupération de l'ID dans l'URL
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+
+        if (contentData[id]) {
+            const data = contentData[id];
+            const iconEl = document.getElementById('dynamic-icon');
+            const titleEl = document.getElementById('dynamic-title');
+            const descEl = document.getElementById('dynamic-description');
+
+            iconEl.className = 'fas ' + data.icon + ' detail-icon';
+            titleEl.textContent = data.title;
+            descEl.textContent = data.text;
+
+            // Mise à jour du titre de la page
+            document.title = data.title + ' | GS Excellence';
+        } else {
+            // Redirection si ID inexistant
+            window.location.replace('index.html');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vie Scolaire | GS Excellence – École Privée à Dakar</title>
+    <meta name="robots" content="noindex, follow">
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .vie-scolaire-wrapper { 
+            padding: 130px 5% 80px; 
+            min-height: 80vh; 
+            display: flex; 
+            justify-content: center;
+            align-items: flex-start;
+        }
+        .vie-scolaire-box { 
+            background: white; 
+            padding: 50px 45px; 
+            border-radius: 20px; 
+            box-shadow: 0 10px 40px rgba(0, 86, 179, 0.12); 
+            max-width: 1000px; 
+            width: 100%; 
+            border-top: 6px solid var(--maroon-light);
+        }
+        .category-title { 
+            color: var(--primary); 
+            margin-bottom: 20px; 
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-align: center;
+        }
+        .category-desc { 
+            font-size: 1.15rem; 
+            line-height: 1.8; 
+            color: var(--text-muted); 
+            margin-bottom: 40px; 
+            text-align: center;
+        }
+        /* Custom image grid */
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .images-grid img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .images-grid img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .btn-back { 
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 30px; 
+            background: linear-gradient(135deg, var(--secondary), var(--maroon));
+            color: white; 
+            text-decoration: none; 
+            border-radius: 50px; 
+            font-weight: 800;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(139, 69, 19, 0.3);
+            justify-content: center;
+        }
+        .btn-back:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(139, 69, 19, 0.45);
+        }
+        
+        .action-container {
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            .vie-scolaire-box { padding: 30px 15px; }
+            .category-title { font-size: 1.7rem; }
+            .category-desc { font-size: 1rem; }
+            .images-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            .images-grid img { 
+                height: auto; 
+                object-fit: initial;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Aller au contenu</a>
+
+    <header role="banner">
+        <nav class="navbar" role="navigation" aria-label="Navigation">
+            <a href="index.html" class="logo" style="-webkit-text-fill-color: unset; color: var(--secondary); text-decoration: none;" aria-label="GS Excellence - Retour à l'accueil">GS <span style="color: var(--maroon-light);">Excellence</span></a>
+            <a href="index.html" class="btn-contact-nav" aria-label="Retour à la page d'accueil">
+                <i class="fas fa-arrow-left" aria-hidden="true" style="margin-right:6px"></i> Accueil
+            </a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <div class="vie-scolaire-wrapper">
+            <div class="vie-scolaire-box">
+
+                <!-- Contenu de secours -->
+                <noscript>
+                    <div style="padding:20px; background:#fef9c3; border:1px solid #fde047; border-radius:10px; margin-bottom:20px; font-size:0.9rem; color:#713f12; text-align:left;">
+                        <strong>JavaScript désactivé :</strong> Pour accéder aux détails complets, veuillez activer JavaScript dans votre navigateur.
+                    </div>
+                </noscript>
+
+                <!-- Contenu dynamique -->
+                <h1 id="dynamic-title" class="category-title">Chargement...</h1>
+                <p id="dynamic-desc" class="category-desc"></p>
+                
+                <div id="dynamic-images" class="images-grid">
+                    <!-- Images will be injected here -->
+                </div>
+
+                <div class="action-container">
+                    <a href="index.html" class="btn-back">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Retour à la page d'accueil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const vieScolaireData = {
+            'bibliotheque': {
+                title: "Notre Bibliothèque",
+                desc: "Véritable cœur intellectuel de notre établissement, la bibliothèque offre un cadre calme et inspirant. Les élèves y trouvent un très large choix d'ouvrages académiques, de romans, de documentaires et de magazines. C'est l'endroit idéal pour faire des recherches, réviser ou tout simplement cultiver le goût de la lecture.",
+                images: [
+                    "gallery2.png",
+                    "biblio_1.png",
+                    "biblio_2.png"
+                ]
+            },
+            'salles': {
+                title: "Salles Modernes",
+                desc: "Toutes nos salles de classe sont conçues pour offrir un confort optimal et un environnement propice à l'apprentissage. Spacieuses, lumineuses et climatisées, elles sont équipées de matériels didactiques modernes et de vidéoprojecteurs interactifs afin de rendre les cours plus captivants.",
+                images: [
+                    "gallery1.png",
+                    "photo.jpg"
+                ]
+            },
+            'laboratoire': {
+                title: "Laboratoire de Sciences",
+                desc: "Parce que la théorie doit s'accompagner de la pratique, notre laboratoire de sciences est entièrement équipé pour les expériences de physique, de chimie et de biologie. Nos élèves y découvrent les merveilles de la science en manipulant eux-mêmes les instruments sous la supervision d'enseignants expérimentés.",
+                images: [
+                    "gallery3.png"
+                ]
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+
+        if (vieScolaireData[id]) {
+            const data = vieScolaireData[id];
+            
+            document.getElementById('dynamic-title').textContent = data.title;
+            document.getElementById('dynamic-desc').textContent = data.desc;
+            document.title = data.title + ' | Vie Scolaire GS Excellence';
+
+            const imagesContainer = document.getElementById('dynamic-images');
+            data.images.forEach(imgSrc => {
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.alt = data.title;
+                img.loading = "lazy";
+                imagesContainer.appendChild(img);
+            });
+            
+        } else {
+            // Fallback si on accède sans ID ou ID invalide
+            document.getElementById('dynamic-title').textContent = "Vie Scolaire";
+            document.getElementById('dynamic-desc').textContent = "Découvrez notre établissement à travers l'ensemble de nos infrastructures : salles de classe modernes, bibliothèque et laboratoires. Nous offrons à vos enfants un cadre idéal pour exceller et s'épanouir.";
+            
+            const imagesContainer = document.getElementById('dynamic-images');
+            const allImages = ["gallery1.png", "gallery2.png", "gallery3.png", "photo.jpg", "biblio_1.png"];
+            allImages.forEach(imgSrc => {
+                const img = document.createElement('img');
+                img.src = imgSrc;
+                img.alt = "Vie scolaire GS Excellence";
+                img.loading = "lazy";
+                imagesContainer.appendChild(img);
+            });
+        }
+    </script>
+</body>
+</html>

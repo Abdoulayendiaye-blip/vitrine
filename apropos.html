@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À Propos | GS Excellence – École Privée à Dakar</title>
+    <meta name="description" content="Découvrez l'histoire, la mission et les valeurs de GS Excellence, école privée à Dakar depuis plus de 15 ans.">
+    <meta name="robots" content="index, follow">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <!-- GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* === PAGE À PROPOS === */
+        .apropos-hero {
+            min-height: 45vh;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 50%, var(--accent) 100%);
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; color: white;
+            padding: 120px 5% 60px;
+            position: relative; overflow: hidden;
+            border-bottom: 6px solid var(--maroon-light);
+            background-size: 200% 200%;
+            animation: gradientShift 8s ease infinite;
+        }
+        .apropos-hero::before {
+            content:''; position:absolute; inset:0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events:none;
+        }
+        .apropos-hero-content { position:relative; z-index:2; max-width:700px; }
+        .apropos-hero h1 { font-size:3rem; font-weight:900; margin-bottom:15px; letter-spacing:-1px; }
+        .apropos-hero p { font-size:1.2rem; opacity:0.9; font-weight:300; }
+
+        /* === SECTIONS === */
+        .apropos-section {
+            padding: 80px 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .apropos-section-full {
+            padding: 80px 5%;
+            background: linear-gradient(180deg, var(--bg-blue) 0%, var(--light-accent) 100%);
+            border-top: 5px solid var(--maroon-light);
+        }
+
+        .apropos-section-full .inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .apropos-section-dark {
+            padding: 80px 5%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-top: 5px solid var(--maroon-light);
+            border-bottom: 5px solid var(--maroon);
+            color: white;
+        }
+
+        .apropos-section-dark .inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* === TITRE DE SECTION === */
+        .ap-title {
+            font-size: 2rem; font-weight: 900; margin-bottom: 40px;
+            color: var(--secondary); position: relative; padding-bottom: 16px;
+        }
+        .ap-title::after {
+            content:''; position:absolute; bottom:0; left:0;
+            width:60px; height:4px;
+            background: linear-gradient(90deg, var(--maroon), var(--maroon-light));
+            border-radius:3px;
+        }
+        .ap-title.centered { text-align:center; }
+        .ap-title.centered::after { left:50%; transform:translateX(-50%); }
+        .ap-title.light { color:white; }
+        .ap-title.light::after { background: rgba(255,255,255,0.6); }
+
+        /* === INTRO AVEC PHOTO === */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .intro-text p {
+            color: var(--text-muted); font-size: 1.05rem;
+            line-height: 1.9; margin-bottom: 20px;
+        }
+        .intro-text strong { color: var(--primary); }
+        .intro-visual {
+            background: linear-gradient(135deg, var(--secondary), var(--maroon));
+            border-radius: 20px; padding: 50px 30px;
+            text-align: center; color: white;
+            box-shadow: var(--shadow-lg);
+            position: relative; overflow: hidden;
+        }
+        .intro-visual::before {
+            content:''; position:absolute; top:-40px; right:-40px;
+            width:120px; height:120px; border-radius:50%;
+            background: rgba(255,255,255,0.05);
+        }
+        .intro-visual .school-icon { font-size: 5rem; margin-bottom: 20px; opacity:0.9; }
+        .intro-visual h3 { font-size:1.5rem; font-weight:900; margin-bottom:10px; }
+        .intro-visual p { font-size:0.95rem; opacity:0.85; line-height:1.7; }
+        .intro-badge {
+            display: inline-block; background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50px; padding: 6px 18px;
+            font-size: 0.85rem; margin-top: 15px; font-weight:600;
+        }
+
+        /* === TIMELINE HISTORIQUE === */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline::before {
+            content:''; position:absolute; left:30px; top:0; bottom:0;
+            width:3px;
+            background: linear-gradient(180deg, var(--maroon), var(--primary));
+            border-radius:3px;
+        }
+        .timeline-item {
+            display: flex; gap: 30px; margin-bottom: 40px;
+            position: relative; align-items: flex-start;
+        }
+        .timeline-dot {
+            width: 63px; height: 63px; flex-shrink:0;
+            border-radius:50%;
+            background: linear-gradient(135deg, var(--primary), var(--maroon-light));
+            display:flex; align-items:center; justify-content:center;
+            color:white; font-weight:900; font-size:0.8rem;
+            box-shadow: 0 5px 20px rgba(0,86,179,0.3);
+            position:relative; z-index:1; text-align:center; line-height:1.2;
+        }
+        .timeline-content {
+            background: white; border-radius:15px; padding:25px 30px;
+            box-shadow: var(--shadow-sm); flex:1;
+            border-left: 4px solid var(--maroon-light);
+            transition: var(--transition);
+        }
+        .timeline-content:hover { transform:translateX(6px); box-shadow:var(--shadow-lg); }
+        .timeline-content h3 { color:var(--primary); font-size:1.1rem; font-weight:800; margin-bottom:8px; }
+        .timeline-content p { color:var(--text-muted); font-size:0.95rem; line-height:1.7; margin:0; }
+
+        /* === MISSION / VISION / VALEURS === */
+        .mvv-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .mvv-card {
+            background: white; border-radius:20px; padding:35px 30px;
+            text-align:center; box-shadow:var(--shadow-sm);
+            transition:var(--transition);
+            border-top: 5px solid transparent;
+        }
+        .mvv-card:nth-child(1) { border-top-color: var(--primary); }
+        .mvv-card:nth-child(2) { border-top-color: var(--maroon-light); }
+        .mvv-card:nth-child(3) { border-top-color: var(--accent); }
+        .mvv-card:hover { transform:translateY(-10px); box-shadow:var(--shadow-lg); }
+        .mvv-card i { font-size:3rem; margin-bottom:20px; display:block; }
+        .mvv-card:nth-child(1) i { color:var(--primary); }
+        .mvv-card:nth-child(2) i { color:var(--maroon-light); }
+        .mvv-card:nth-child(3) i { color:var(--accent); }
+        .mvv-card h3 { font-size:1.3rem; font-weight:900; color:var(--secondary); margin-bottom:15px; }
+        .mvv-card p { color:var(--text-muted); font-size:0.95rem; line-height:1.8; }
+
+        /* === ÉQUIPE === */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        .team-card {
+            background: rgba(255,255,255,0.12); backdrop-filter:blur(10px);
+            border-radius:20px; padding:35px 25px; text-align:center;
+            border:2px solid rgba(255,255,255,0.2); color:white;
+            transition:var(--transition);
+        }
+        .team-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform:translateY(-8px);
+            box-shadow:0 15px 40px rgba(0,0,0,0.2);
+        }
+        .team-avatar {
+            width:80px; height:80px; border-radius:50%;
+            background: rgba(255,255,255,0.2);
+            border:3px solid rgba(255,255,255,0.4);
+            display:flex; align-items:center; justify-content:center;
+            font-size:2rem; font-weight:900; margin:0 auto 20px;
+            color:white;
+        }
+        .team-card h3 { font-size:1.1rem; font-weight:800; margin-bottom:6px; }
+        .team-card .role { font-size:0.85rem; opacity:0.75; margin-bottom:12px; }
+        .team-card .exp {
+            display:inline-block; background:rgba(255,255,255,0.15);
+            border-radius:50px; padding:4px 14px; font-size:0.8rem; font-weight:600;
+        }
+
+        /* === CHIFFRES CLÉS === */
+        .chiffres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .chiffre-card {
+            background:white; border-radius:16px; padding:30px 20px;
+            text-align:center; box-shadow:var(--shadow-sm);
+            border-bottom:4px solid var(--maroon-light);
+            transition:var(--transition);
+        }
+        .chiffre-card:hover { transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+        .chiffre-num {
+            font-size:2.8rem; font-weight:900; color:var(--primary); line-height:1;
+            margin-bottom:10px;
+        }
+        .chiffre-card p { color:var(--text-muted); font-size:0.9rem; font-weight:600; }
+
+        /* === LOCALISATION === */
+        .localisation-grid {
+            display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;
+        }
+        .localisation-info { }
+        .localisation-info h3 { color:var(--primary); font-size:1.2rem; font-weight:800; margin-bottom:20px; }
+        .loc-item {
+            display:flex; gap:15px; align-items:flex-start;
+            margin-bottom:20px; padding:18px; background:white;
+            border-radius:12px; box-shadow:var(--shadow-sm);
+        }
+        .loc-item i { font-size:1.4rem; color:var(--maroon-light); flex-shrink:0; margin-top:2px; }
+        .loc-item h4 { color:var(--secondary); font-size:0.95rem; font-weight:800; margin-bottom:4px; }
+        .loc-item p { color:var(--text-muted); font-size:0.9rem; line-height:1.6; margin:0; }
+        .map-placeholder {
+            background: linear-gradient(135deg, var(--secondary), var(--maroon));
+            border-radius:20px; padding:50px 30px; text-align:center; color:white;
+            box-shadow:var(--shadow-lg); min-height:250px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center;
+            gap:15px;
+        }
+        .map-placeholder i { font-size:4rem; opacity:0.8; }
+        .map-placeholder h3 { font-size:1.3rem; font-weight:800; }
+        .map-placeholder p { font-size:0.9rem; opacity:0.8; }
+        .map-placeholder a {
+            display:inline-flex; align-items:center; gap:8px;
+            background:rgba(255,255,255,0.15); border:1px solid rgba(255,255,255,0.3);
+            color:white; text-decoration:none; padding:10px 22px;
+            border-radius:50px; font-size:0.9rem; font-weight:700;
+            transition:var(--transition); margin-top:5px;
+        }
+        .map-placeholder a:hover { background:rgba(255,255,255,0.25); }
+
+        /* === CTA FINAL === */
+        .cta-section {
+            padding:80px 5%; text-align:center;
+            background: linear-gradient(135deg, var(--secondary), var(--maroon));
+            color:white; border-top:5px solid var(--maroon-light);
+        }
+        .cta-section h2 { font-size:2.2rem; font-weight:900; margin-bottom:15px; }
+        .cta-section p { font-size:1.1rem; opacity:0.9; margin-bottom:35px; max-width:600px; margin-left:auto; margin-right:auto; }
+        .cta-btns { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; }
+        .btn-white {
+            background:white; color:var(--primary);
+            padding:16px 35px; border-radius:50px; font-weight:900;
+            text-decoration:none; font-size:1rem;
+            transition:var(--transition); box-shadow:0 8px 25px rgba(0,0,0,0.2);
+        }
+        .btn-white:hover { transform:translateY(-4px); box-shadow:0 14px 35px rgba(0,0,0,0.3); }
+        .btn-outline-white {
+            background:transparent; color:white;
+            border:2px solid rgba(255,255,255,0.6);
+            padding:16px 35px; border-radius:50px; font-weight:900;
+            text-decoration:none; font-size:1rem; transition:var(--transition);
+        }
+        .btn-outline-white:hover { background:rgba(255,255,255,0.15); transform:translateY(-4px); }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .apropos-hero h1 { font-size:2rem; }
+            .intro-grid, .localisation-grid { grid-template-columns:1fr; gap:30px; }
+            .apropos-section, .apropos-section-full, .apropos-section-dark { padding:50px 4%; }
+            .timeline::before { left:24px; }
+            .timeline-dot { width:50px; height:50px; font-size:0.7rem; }
+            .cta-section h2 { font-size:1.6rem; }
+        }
+        @media (max-width: 480px) {
+            .apropos-hero h1 { font-size:1.6rem; }
+            .chiffres-grid { grid-template-columns:repeat(2,1fr); }
+            .ap-title { font-size:1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+<header role="banner">
+    <nav class="navbar" role="navigation" aria-label="Navigation principale">
+        <a href="index.html" class="logo" style="-webkit-text-fill-color:unset;color:var(--secondary);text-decoration:none;">
+            GS <span style="color:var(--maroon-light);">Excellence</span>
+        </a>
+        <div style="display:flex;gap:12px;align-items:center;">
+            <a href="index.html#inscription" class="btn-contact-nav">S'inscrire</a>
+            <a href="index.html" class="btn-contact-nav" style="background:linear-gradient(135deg,var(--secondary),var(--maroon));">
+                <i class="fas fa-arrow-left" aria-hidden="true" style="margin-right:6px;"></i>Accueil
+            </a>
+        </div>
+    </nav>
+</header>
+
+<main id="main-content">
+
+    <!-- HERO -->
+    <section class="apropos-hero" aria-label="À propos de GS Excellence">
+        <div class="apropos-hero-content">
+            <h1>À Propos de GS Excellence</h1>
+            <p>15 ans d'engagement pour l'excellence éducative à Dakar</p>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section aria-labelledby="intro-title" style="padding:80px 5%;background:white;border-bottom:5px solid var(--light-accent);">
+        <div style="max-width:1100px;margin:0 auto;">
+            <div class="intro-grid">
+                <div class="intro-text">
+                    <h2 class="ap-title" id="intro-title">Notre Histoire</h2>
+                    <p>Fondée en <strong>2010 à Sacré-Cœur 3, Dakar</strong>, GS Excellence est née de la volonté de créer un établissement scolaire où chaque enfant bénéficie d'un encadrement personnalisé et rigoureux, au service de sa réussite.</p>
+                    <p>Ce qui a commencé comme une petite école de quartier avec une poignée d'élèves est aujourd'hui une institution reconnue, ayant formé <strong>plus de 2 500 élèves</strong> du cycle élémentaire au lycée.</p>
+                    <p>Notre philosophie est simple : <strong>allier l'excellence académique aux valeurs humaines</strong>. Nous croyons que chaque enfant a le potentiel de réussir, à condition de lui offrir le bon cadre, les bons outils et les bons enseignants.</p>
+                </div>
+                <div class="intro-visual">
+                    <i class="fas fa-school school-icon" aria-hidden="true"></i>
+                    <h3>GS Excellence</h3>
+                    <p>École privée reconnue par le Ministère de l'Éducation Nationale du Sénégal</p>
+                    <span class="intro-badge"><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Sacré-Cœur 3, Dakar</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <div class="apropos-section-full" aria-labelledby="historique-title">
+        <div class="inner">
+            <h2 class="ap-title centered" id="historique-title">Notre Parcours</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">2010</div>
+                    <div class="timeline-content">
+                        <h3>Fondation de GS Excellence</h3>
+                        <p>Ouverture de l'école avec le cycle élémentaire. 3 classes, 2 enseignants et une vision : offrir une éducation de qualité accessible à Dakar.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">2013</div>
+                    <div class="timeline-content">
+                        <h3>Ouverture du Cycle Collège</h3>
+                        <p>Face à la demande croissante des familles, nous ouvrons les classes de collège (6ème à 3ème) avec un premier taux de réussite au BFEM de 92%.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">2016</div>
+                    <div class="timeline-content">
+                        <h3>Premier 100% au CFEE</h3>
+                        <p>Étape historique : tous nos élèves de CM2 obtiennent le Certificat de Fin d'Études Élémentaires. Une fierté qui confirme notre méthode pédagogique.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">2018</div>
+                    <div class="timeline-content">
+                        <h3>Ouverture du Lycée & Innovation Digitale</h3>
+                        <p>Lancement des classes de lycée (séries S et L) et introduction des cours d'informatique dès le cycle élémentaire pour préparer les élèves au numérique.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">2021</div>
+                    <div class="timeline-content">
+                        <h3>Agrandissement des Locaux</h3>
+                        <p>Rénovation et extension des bâtiments : nouvelles salles de classe, laboratoire informatique, bibliothèque et salle de sport pour mieux accueillir nos élèves.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot">2025</div>
+                    <div class="timeline-content">
+                        <h3>15 Ans d'Excellence & 2 500 Diplômés</h3>
+                        <p>Nous célébrons 15 années d'existence avec plus de 2 500 élèves formés, un taux de réussite record et une réputation solidement établie dans tout Dakar.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MISSION / VISION / VALEURS -->
+    <section aria-labelledby="mvv-title" style="padding:80px 5%;background:white;">
+        <div style="max-width:1100px;margin:0 auto;">
+            <h2 class="ap-title centered" id="mvv-title">Mission, Vision & Valeurs</h2>
+            <div class="mvv-grid">
+                <div class="mvv-card">
+                    <i class="fas fa-bullseye" aria-hidden="true"></i>
+                    <h3>Notre Mission</h3>
+                    <p>Offrir à chaque élève un enseignement de qualité, personnalisé et rigoureux, qui lui permette de réussir aux examens nationaux et de devenir un citoyen épanoui et responsable.</p>
+                </div>
+                <div class="mvv-card">
+                    <i class="fas fa-eye" aria-hidden="true"></i>
+                    <h3>Notre Vision</h3>
+                    <p>Devenir l'école privée de référence à Dakar et au Sénégal, reconnue pour son excellence académique, son innovation pédagogique et la qualité de ses diplômés.</p>
+                </div>
+                <div class="mvv-card">
+                    <i class="fas fa-heart" aria-hidden="true"></i>
+                    <h3>Nos Valeurs</h3>
+                    <p>Excellence, discipline, respect, intégrité et innovation. Ces cinq piliers guident chaque décision pédagogique et chaque interaction au sein de notre établissement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHIFFRES CLÉS -->
+    <div class="apropos-section-full" aria-labelledby="chiffres-title">
+        <div class="inner">
+            <h2 class="ap-title centered" id="chiffres-title">GS Excellence en Chiffres</h2>
+            <div class="chiffres-grid">
+                <div class="chiffre-card">
+                    <div class="chiffre-num">15</div>
+                    <p>Années d'existence</p>
+                </div>
+                <div class="chiffre-card">
+                    <div class="chiffre-num">2 500+</div>
+                    <p>Élèves formés</p>
+                </div>
+                <div class="chiffre-card">
+                    <div class="chiffre-num">45</div>
+                    <p>Enseignants qualifiés</p>
+                </div>
+                <div class="chiffre-card">
+                    <div class="chiffre-num">3</div>
+                    <p>Cycles d'enseignement</p>
+                </div>
+                <div class="chiffre-card">
+                    <div class="chiffre-num">100%</div>
+                    <p>Réussite au CFEE 2025</p>
+                </div>
+                <div class="chiffre-card">
+                    <div class="chiffre-num">30 max</div>
+                    <p>Élèves par classe</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ÉQUIPE -->
+    <div class="apropos-section-dark" aria-labelledby="equipe-title">
+        <div class="inner">
+            <h2 class="ap-title centered light" id="equipe-title">Notre Équipe Dirigeante</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">DG</div>
+                    <h3>M. Gaye</h3>
+                    <p class="role">Directeur Général & Fondateur</p>
+                    <span class="exp">15 ans d'expérience</span>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">DA</div>
+                    <h3>Mme Diallo</h3>
+                    <p class="role">Directrice Académique</p>
+                    <span class="exp">12 ans d'expérience</span>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">RP</div>
+                    <h3>M. Ndiaye</h3>
+                    <p class="role">Responsable Pédagogique</p>
+                    <span class="exp">10 ans d'expérience</span>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">CS</div>
+                    <h3>Mme Sarr</h3>
+                    <p class="role">Coordinatrice Scolaire</p>
+                    <span class="exp">8 ans d'expérience</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOCALISATION -->
+    <section aria-labelledby="localisation-title" style="padding:80px 5%;background:white;">
+        <div style="max-width:1100px;margin:0 auto;">
+            <h2 class="ap-title centered" id="localisation-title">Nous Trouver</h2>
+            <div class="localisation-grid">
+                <div class="localisation-info">
+                    <h3>Informations Pratiques</h3>
+                    <div class="loc-item">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <div>
+                            <h4>Adresse</h4>
+                            <p>Sacré-Cœur 3, Dakar, Sénégal<br>À proximité du rond-point Sacré-Cœur</p>
+                        </div>
+                    </div>
+                    <div class="loc-item">
+                        <i class="fas fa-clock" aria-hidden="true"></i>
+                        <div>
+                            <h4>Horaires d'ouverture</h4>
+                            <p>Lundi – Vendredi : 7h30 – 18h00<br>Samedi : 8h00 – 13h00 (secrétariat)</p>
+                        </div>
+                    </div>
+                    <div class="loc-item">
+                        <i class="fas fa-phone" aria-hidden="true"></i>
+                        <div>
+                            <h4>Téléphone / WhatsApp</h4>
+                            <p><a href="tel:+221763596623" style="color:var(--primary);font-weight:700;">+221 76 359 66 23</a></p>
+                        </div>
+                    </div>
+                    <div class="loc-item">
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:contact@gsexcellence.sn" style="color:var(--primary);font-weight:700;">contact@gsexcellence.sn</a></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="map-placeholder" role="img" aria-label="Carte de localisation GS Excellence à Sacré-Cœur 3, Dakar">
+                    <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+                    <h3>Sacré-Cœur 3, Dakar</h3>
+                    <p>Cliquez ci-dessous pour ouvrir dans Google Maps</p>
+                    <a href="https://maps.google.com/?q=Sacré-Cœur+3+Dakar+Sénégal" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i> Ouvrir Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-section" aria-labelledby="cta-title">
+        <h2 id="cta-title">Rejoignez la famille GS Excellence</h2>
+        <p>Donnez à votre enfant les meilleures chances de réussir. Les inscriptions pour 2026 sont ouvertes.</p>
+        <div class="cta-btns">
+            <a href="index.html#inscription" class="btn-white">
+                <i class="fas fa-file-alt" aria-hidden="true"></i> S'inscrire maintenant
+            </a>
+            <a href="https://wa.me/221763596623" target="_blank" rel="noopener noreferrer" class="btn-outline-white">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i> Nous contacter
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer role="contentinfo">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h4>GS Excellence</h4>
+            <p>Excellence éducative et accompagnement personnalisé pour vos enfants à Dakar.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Liens Rapides</h4>
+            <ul>
+                <li><a href="index.html#accueil">Accueil</a></li>
+                <li><a href="index.html#atouts">Atouts</a></li>
+                <li><a href="index.html#pedagogie">Cycles</a></li>
+                <li><a href="index.html#resultats">Résultats</a></li>
+                <li><a href="apropos.html">À Propos</a></li>
+                <li><a href="index.html#inscription">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <address>
+                <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Sacré-Cœur 3, Dakar</p>
+                <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:+221763596623" style="color:rgba(255,255,255,0.8)">+221 76 359 66 23</a></p>
+                <p><i class="fas fa-envelope" aria-hidden="true"></i> <a href="mailto:contact@gsexcellence.sn" style="color:rgba(255,255,255,0.8)">contact@gsexcellence.sn</a></p>
+            </address>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 GS Excellence – Tous droits réservés</p>
+    </div>
+</footer>
+
+<a href="https://wa.me/221763596623" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contacter GS Excellence sur WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
+</a>
+
+<script>
+// Animations légères au scroll
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.timeline-content, .mvv-card, .team-card, .chiffre-card, .loc-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>
